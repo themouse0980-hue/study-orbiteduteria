@@ -9,21 +9,17 @@
 *{box-sizing:border-box;margin:0;padding:0}
 body{
  font-family:system-ui,-apple-system,Arial,sans-serif;
- background:#ffffff;color:#0f172a;
+ background:#071326;color:#f8fafc;
  height:100vh;width:100vw;overflow:hidden;
- display:flex;flex-direction:column;
 }
 
 /* SPLASH */
 .splash{
  position:fixed;inset:0;z-index:999;
  background:radial-gradient(circle at top,#133b7a,#050f21 75%);
- color:#f8fafc;
  display:flex;flex-direction:column;align-items:center;justify-content:center;
  text-align:center;padding:24px;gap:10px;
- transition:opacity .35s ease;
 }
-.splash.hide{opacity:0;pointer-events:none}
 .splash-logo{
  width:92px;height:92px;border-radius:50%;
  background:#fff;color:#071326;display:grid;place-items:center;
@@ -46,84 +42,7 @@ body{
 .bar-fill{
  width:0;height:100%;
  background:linear-gradient(90deg,#f5c65b,#38bdf8);
- transition:width 1s ease;
-}
-
-/* TOP BAR */
-.topbar{
- position:relative;z-index:20;
- background:#ffffff;
- border-bottom:1px solid #e2e8f0;
- padding:12px 16px;
- display:flex;align-items:center;justify-content:space-between;gap:12px;
-}
-.brand-title{
- font-size:16px;font-weight:900;letter-spacing:1.8px;
- color:#0f172a;display:inline-flex;align-items:center;gap:6px;
- text-decoration:none;white-space:nowrap;
-}
-.wa-pill{
- background:#16a34a;color:#ffffff;text-decoration:none;
- padding:9px 15px;border-radius:999px;
- font-size:13px;font-weight:700;
- display:inline-flex;align-items:center;gap:6px;
- box-shadow:0 4px 12px rgba(22,163,74,.22);
- white-space:nowrap;flex-shrink:0;
-}
-.wa-pill:hover{background:#15803d}
-
-/* FRAME + CLEAN CARD */
-.frame-box{
- position:relative;
- flex:1;
- width:100%;
- background:#071326;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:20px;
-}
-iframe{
- position:absolute;
- inset:0;
- width:100%;
- height:100%;
- border:0;
- background:#fff;
-}
-.direct-card{
- position:relative;
- z-index:5;
- max-width:360px;
- width:100%;
- background:#0b1d36;
- border:1px solid rgba(255,255,255,.14);
- border-radius:18px;
- padding:24px 20px;
- text-align:center;
- color:#f8fafc;
- box-shadow:0 16px 40px rgba(0,0,0,.35);
-}
-.direct-card h2{
- font-size:18px;
- color:#f5c65b;
- margin-bottom:8px;
-}
-.direct-card p{
- font-size:13px;
- color:#cbd5e1;
- line-height:1.5;
- margin-bottom:16px;
-}
-.direct-btn{
- display:inline-block;
- background:#f5c65b;
- color:#071326;
- text-decoration:none;
- font-weight:800;
- font-size:14px;
- padding:11px 20px;
- border-radius:11px;
+ transition:width .9s ease;
 }
 </style>
 </head>
@@ -137,33 +56,17 @@ iframe{
  <div class="bar-track"><div class="bar-fill" id="barFill"></div></div>
 </div>
 
-<header class="topbar">
- <a class="brand-title" href="https://study-orbit-eta.vercel.app/">STUDY ORBIT <span>🐼</span></a>
- <a class="wa-pill" href="https://whatsapp.com/channel/0029VbDI1imKbYMSc9eV143w" target="_blank" rel="noopener">💬 Join Whatsapp ↗</a>
-</header>
-
-<section class="frame-box">
- <iframe
-  src="https://all.codewithvivek.qzz.io/eduteria"
-  title="Study Orbit • Edu Teria"
-  allow="fullscreen; autoplay">
- </iframe>
-
- <div class="direct-card">
-  <h2>Edu Teria Portal</h2>
-  <p>Ye source andar frame mein open hone se block hai. Neeche button se seedha open karein.</p>
-  <a class="direct-btn" href="https://all.codewithvivek.qzz.io/eduteria" target="_blank" rel="noopener">Open Edu Teria ↗</a>
- </div>
-</section>
-
 <script>
-window.addEventListener("load",()=>{
- setTimeout(()=>{document.getElementById("barFill").style.width="100%";},60);
- setTimeout(()=>{
-  const s=document.getElementById("splash");
-  s.classList.add("hide");
-  setTimeout(()=>{s.style.display="none";},350);
- },1150);
+const targetUrl = "https://all.codewithvivek.qzz.io/eduteria";
+
+window.addEventListener("load", () => {
+ setTimeout(() => {
+  document.getElementById("barFill").style.width = "100%";
+ }, 50);
+
+ setTimeout(() => {
+  window.location.replace(targetUrl);
+ }, 950);
 });
 </script>
 </body>
