@@ -11,14 +11,11 @@ body{
  font-family:system-ui,-apple-system,Arial,sans-serif;
  background:#071326;color:#f8fafc;
  height:100vh;width:100vw;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ text-align:center;padding:24px;
 }
-
-/* SPLASH */
 .splash{
- position:fixed;inset:0;z-index:999;
- background:radial-gradient(circle at top,#133b7a,#050f21 75%);
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- text-align:center;padding:24px;gap:10px;
+ display:flex;flex-direction:column;align-items:center;gap:10px;
 }
 .splash-logo{
  width:92px;height:92px;border-radius:50%;
@@ -42,13 +39,13 @@ body{
 .bar-fill{
  width:0;height:100%;
  background:linear-gradient(90deg,#f5c65b,#38bdf8);
- transition:width .9s ease;
+ transition:width .8s ease;
 }
 </style>
 </head>
 <body>
 
-<div class="splash" id="splash">
+<div class="splash">
  <div class="splash-logo">🐼</div>
  <h1>STUDY ORBIT</h1>
  <p>Learn • Practice • Grow</p>
@@ -57,17 +54,14 @@ body{
 </div>
 
 <script>
-const targetUrl = "https://all.codewithvivek.qzz.io/eduteria";
-
-window.addEventListener("load", () => {
- setTimeout(() => {
-  document.getElementById("barFill").style.width = "100%";
- }, 50);
-
- setTimeout(() => {
-  window.location.replace(targetUrl);
- }, 950);
-});
+const goTarget = () => {
+ window.location.href = "https://all.codewithvivek.qzz.io/eduteria";
+};
+setTimeout(() => {
+ const bar = document.getElementById("barFill");
+ if (bar) bar.style.width = "100%";
+}, 50);
+setTimeout(goTarget, 900);
 </script>
 </body>
 </html>
